@@ -327,6 +327,19 @@
 
     .fan-left { --x: -58%; }
     .fan-right { --x: 58%; }
+}
+
+@media (max-width: 380px) {
+    .cert-fan {
+        --card-w: 124px;
+        --card-h: 178px;
+    }
+
+    .fan-left { --x: -54%; }
+    .fan-right { --x: 54%; }
+}
+
+@media (max-width: 520px) {
 
     .hero-ctas .btn {
         flex: 1 1 100%;

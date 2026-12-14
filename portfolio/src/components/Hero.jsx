@@ -99,7 +99,7 @@ export default function Hero() {
                                     src={`/images/certs/${c.slug}-240.webp`}
                                     srcSet={[150, 210, 240, 300, 360, 420, 480, 640, 720]
                                         .map((w) => `/images/certs/${c.slug}-${w}.webp ${w}w`).join(', ')}
-                                    sizes="(max-width: 520px) 150px, (max-width: 1024px) 210px, 240px"
+                                    sizes="(max-width: 380px) 124px, (max-width: 520px) 150px, (max-width: 1024px) 210px, 240px"
                                     alt={`${c.title} certificate from SoftUni`}
                                     width="240" height="345" decoding="async" draggable="false" />
                             </button>

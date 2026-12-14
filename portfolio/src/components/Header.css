@@ -103,9 +103,16 @@
 
 @media (max-width: 860px) {
     .nav-links,
-    .nav-cta,
-    .brand-name {
+    .nav-cta {
         display: none;
+    }
+
+    /* The nav is a .container but has its own padding, so inset it explicitly
+       to line up with the page content instead of touching the screen edges */
+    .site-header .container.nav {
+        width: calc(100% - 2 * 12px);
+        margin-inline: auto;
+        padding: 0 var(--space-2) 0 var(--space-4);
     }
 
     .menu-btn {
@@ -149,4 +156,11 @@
 @keyframes menu-in {
     from { opacity: 0; transform: translateY(-8px); }
     to { opacity: 1; transform: none; }
+}
+
+/* Very narrow phones: logo only, so the buttons never get squeezed */
+@media (max-width: 359px) {
+    .brand-name {
+        display: none;
+    }
 }
