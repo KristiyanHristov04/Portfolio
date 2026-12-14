@@ -98,7 +98,7 @@ export const projects = [
         tags: ['React', 'Python', 'Leaflet', 'OpenStreetMap'],
         categories: ['Frontend'],
         live: 'https://parlamentarni-izbori.bg/',
-        image: '/images/parlamentarni-izbori.jpg',
+        image: '/images/parlamentarni-izbori4.png',
         featured: true,
     },
     {

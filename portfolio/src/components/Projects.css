@@ -126,8 +126,10 @@
 
 .show-featured .project.is-featured .project-media {
     flex: 1.4;
-    aspect-ratio: auto;
-    min-height: 340px;
+    /* Same shape as the screenshots (16:9), so the whole cover is visible instead of being
+       cropped to fit a box stretched to the text's height */
+    aspect-ratio: 16 / 9;
+    align-self: center;
     margin: var(--space-2) 0 var(--space-2) var(--space-2);
 }
 
@@ -181,8 +183,8 @@
 
     .show-featured .project.is-featured .project-media,
     .show-featured .project.is-featured:nth-of-type(even) .project-media {
-        aspect-ratio: 16 / 10;
-        min-height: 0;
+        aspect-ratio: 16 / 9;
+        align-self: stretch;
         margin: var(--space-2) var(--space-2) 0;
     }
 
