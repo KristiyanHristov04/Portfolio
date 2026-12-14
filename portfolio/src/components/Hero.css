@@ -1,0 +1,342 @@
+.hero {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1.05fr 1fr;
+    align-items: center;
+    gap: var(--space-7);
+    min-height: calc(100vh - var(--header-h) - 24px);
+    padding-block: var(--space-7) var(--space-8);
+}
+
+.hero-glow {
+    position: absolute;
+    top: 10%;
+    right: -10%;
+    width: 640px;
+    height: 640px;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, rgba(111, 125, 250, 0.22), transparent);
+    filter: blur(20px);
+    pointer-events: none;
+    z-index: -1;
+}
+
+/* ---------- Intro column ---------- */
+.hero-intro {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-5);
+}
+
+.hero-hello {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-3);
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    color: var(--primary);
+}
+
+.wave-line {
+    width: 32px;
+    height: 2px;
+    border-radius: 2px;
+    background: linear-gradient(to right, var(--grad-from), var(--grad-to));
+}
+
+.hero-title {
+    font-size: clamp(2.75rem, 6.5vw, 4.75rem);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+}
+
+.hero-lead {
+    max-width: 34rem;
+    font-size: 1.125rem;
+    color: var(--text-muted);
+}
+
+.hero-lead strong {
+    font-weight: 600;
+}
+
+.nowrap {
+    white-space: nowrap;
+    color: var(--text);
+}
+
+.inline-icon {
+    display: inline-block;
+    vertical-align: -3px;
+    color: var(--primary);
+}
+
+/* Old "Tech Stack:" typed block, now as a card */
+/* No box: just a gradient accent line on the left, the label and the typed word */
+.stack-card {
+    position: relative;
+    width: 100%;
+    max-width: 30rem;
+    padding: var(--space-1) 0 var(--space-1) var(--space-5);
+    container-type: inline-size;
+}
+
+.stack-card::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    border-radius: 999px;
+    background: linear-gradient(180deg, var(--grad-from), var(--grad-mid), var(--grad-to));
+    box-shadow: 0 0 12px rgba(111, 125, 250, 0.45);
+}
+
+.stack-card .eyebrow {
+    margin-bottom: var(--space-1);
+}
+
+/* Always one line with a fixed height, so the card never resizes while typing.
+   Font scales with the card width so the longest entry ("Cloud Infrastructure") fits. */
+.stack-typed {
+    height: 1.4em;
+    font-size: min(2.25rem, 7cqi);
+    font-weight: 700;
+    line-height: 1.4;
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+.stack-typed .typed-cursor {
+    color: var(--primary);
+    font-weight: 400;
+}
+
+.hero-ctas {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3);
+}
+
+.cta-divider {
+    width: 1px;
+    height: 28px;
+    margin-inline: var(--space-1);
+    background: var(--border-strong);
+}
+
+/* ---------- Certificates column ---------- */
+.hero-certs {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-5);
+}
+
+.cert-fan {
+    /* Card image size = exactly the size of the pre-scaled files (no resampling) */
+    --card-w: 240px;
+    --card-h: 345px;
+    position: relative;
+    /* sub-pixel correction set from JS so the certificates sit on whole screen pixels */
+    left: var(--snap-x, 0px);
+    top: var(--snap-y, 0px);
+    width: 100%;
+    height: calc(var(--card-h) + 68px);
+    display: grid;
+    place-items: center;
+    /* Endless gentle float, never interrupted by hover */
+    animation: fan-float 4s ease-in-out infinite;
+    will-change: translate;
+}
+
+.fan-card {
+    --x: 0%;
+    --r: 0deg;
+    --s: 1;
+    position: absolute;
+    width: calc(var(--card-w) + 4px);
+    transform: translateX(var(--x)) rotate(var(--r)) scale(var(--s));
+    transition: filter 300ms ease;
+    filter: grayscale(20%) blur(1px);
+    animation: fan-in 900ms var(--ease-out) backwards;
+}
+
+.fan-card button {
+    padding: 0;
+    background: none;
+    font: inherit;
+    position: relative;
+    display: block;
+    overflow: hidden;
+    border-radius: 14px;
+    border: 2px solid rgba(255, 255, 255, 0.85);
+    box-shadow: 0 30px 60px -20px rgba(0, 0, 60, 0.8), 0 0 0 1px rgba(0, 0, 0, 0.2);
+}
+
+.fan-card img {
+    width: var(--card-w);
+    height: var(--card-h);
+    max-width: none;
+}
+
+.fan-left {
+    --x: -64%;
+    --r: -10deg;
+    --s: 0.88;
+    z-index: 1;
+    animation-delay: 250ms;
+    filter: grayscale(30%) brightness(0.8) blur(1.2px);
+}
+
+.fan-right {
+    --x: 64%;
+    --r: 10deg;
+    --s: 0.88;
+    z-index: 1;
+    animation-delay: 350ms;
+    filter: grayscale(30%) brightness(0.8) blur(1.2px);
+}
+
+.fan-center {
+    z-index: 2;
+    animation-delay: 150ms;
+    transform: none;
+}
+
+/* Hover only highlights: the card stays in place and keeps its stacking order */
+.fan-card:hover,
+.fan-card:focus-within {
+    filter: none;
+}
+
+.fan-card button {
+    transition: border-color 300ms ease, box-shadow 300ms ease;
+}
+
+.fan-card:hover button,
+.fan-card:focus-within button {
+    border-color: #fff;
+    box-shadow:
+        0 0 40px 6px rgba(111, 125, 250, 0.55),
+        0 30px 60px -20px rgba(0, 0, 60, 0.8);
+}
+
+/* Hovering a card dims the ones you're not looking at */
+.cert-fan:has(.fan-card:hover) .fan-card:not(:hover) {
+    filter: grayscale(40%) brightness(0.65) blur(1.5px);
+}
+
+.uni-card {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    padding: var(--space-4) var(--space-5);
+    border-radius: var(--radius);
+}
+
+.uni-card .tile-icon {
+    margin: 0;
+    flex-shrink: 0;
+}
+
+.uni-name {
+    font-weight: 600;
+    transition: color 200ms ease;
+}
+
+.uni-card {
+    min-width: min(100%, 26rem);
+}
+
+@keyframes fan-float {
+    0%, 100% { translate: 0 0; }
+    50% { translate: 0 -12px; }
+}
+
+@keyframes fan-in {
+    from {
+        opacity: 0;
+        transform: translateX(0) translateY(30px) rotate(0) scale(0.85);
+    }
+}
+
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1024px) {
+    .cert-fan {
+        --card-w: 210px;
+        --card-h: 302px;
+    }
+}
+
+@media (max-width: 900px) {
+    .hero {
+        grid-template-columns: 1fr;
+        min-height: 0;
+        gap: var(--space-8);
+        padding-top: var(--space-6);
+    }
+
+    .hero-intro {
+        align-items: center;
+        text-align: center;
+    }
+
+    .hero-lead {
+        margin-inline: auto;
+    }
+
+    .hero-ctas {
+        justify-content: center;
+    }
+
+    /* Centred layout: the accent becomes a short line under the typed word */
+    .stack-card {
+        padding: 0 0 var(--space-3);
+    }
+
+    .stack-card::before {
+        top: auto;
+        bottom: 0;
+        left: 50%;
+        width: 56px;
+        height: 3px;
+        transform: translateX(-50%);
+        background: linear-gradient(90deg, var(--grad-from), var(--grad-mid), var(--grad-to));
+    }
+
+    .hero-glow {
+        top: 40%;
+        right: 50%;
+        transform: translateX(50%);
+        width: min(480px, 100%);
+        height: 480px;
+    }
+}
+
+@media (max-width: 520px) {
+    .cert-fan {
+        --card-w: 150px;
+        --card-h: 216px;
+    }
+
+    .fan-left { --x: -58%; }
+    .fan-right { --x: 58%; }
+
+    .hero-ctas .btn {
+        flex: 1 1 100%;
+    }
+
+    .cta-divider {
+        display: none;
+    }
+
+    .uni-card {
+        text-align: left;
+    }
+}

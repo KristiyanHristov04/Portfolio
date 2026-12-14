@@ -1,8 +1,18 @@
-.footer {
-    margin: 15px 0px;
-    padding: 5px;
+.site-footer {
+    margin-top: var(--space-9);
+    padding-block: var(--space-6);
+    border-top: 1px solid var(--border);
 }
 
-.footer p {
-    text-align: center;
+.footer-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+}
+
+.footer-actions {
+    display: flex;
+    gap: var(--space-2);
 }

@@ -1,0 +1,135 @@
+.about-grid {
+    grid-template-columns: repeat(12, 1fr);
+}
+
+.edu {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: auto 1fr 1.3fr;
+    align-items: center;
+    gap: var(--space-3) var(--space-6);
+}
+
+.edu .tile-icon {
+    margin: 0;
+    width: 56px;
+    height: 56px;
+    border-radius: 16px;
+}
+
+.edu .tile-icon svg {
+    width: 26px;
+    height: 26px;
+}
+
+.edu-title {
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    font-weight: 700;
+    margin-bottom: var(--space-2);
+}
+
+.stack {
+    grid-column: 1 / -1;
+    padding-top: var(--space-6);
+}
+
+.stack-groups {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-6);
+}
+
+.stack-group {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-4);
+}
+
+.stack-label {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--text-muted);
+}
+
+.tech-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-3);
+    max-width: 980px;
+}
+
+.tech {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    padding: 0 18px 0 14px;
+    border-radius: 10px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-sm);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: border-color var(--dur-fast) ease, transform var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) ease;
+}
+
+[data-theme='light'] .tech {
+    box-shadow: 0 1px 2px rgba(20, 18, 40, 0.05), 0 2px 6px rgba(20, 18, 40, 0.04);
+}
+
+.tech:hover {
+    border-color: var(--c-dark);
+    transform: translateY(-2px);
+}
+
+[data-theme='light'] .tech:hover {
+    border-color: var(--c);
+}
+
+.tech-icon {
+    display: inline-grid;
+    place-items: center;
+    flex-shrink: 0;
+    font-size: 20px;
+    line-height: 0;
+    color: var(--c-dark);
+}
+
+[data-theme='light'] .tech-icon {
+    color: var(--c);
+}
+
+.tech-icon.is-filled,
+[data-theme='light'] .tech-icon.is-filled {
+    width: 22px;
+    height: 22px;
+    border-radius: 5px;
+    background: var(--c);
+    color: #fff;
+    font-size: 15px;
+}
+
+@media (max-width: 960px) {
+    .edu {
+        grid-template-columns: auto 1fr;
+    }
+
+    .edu > p.muted {
+        grid-column: 1 / -1;
+    }
+
+}
+
+@media (max-width: 640px) {
+    .tech {
+        min-height: 40px;
+        padding: 0 14px 0 12px;
+        font-size: 0.875rem;
+    }
+}

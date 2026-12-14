@@ -1,0 +1,124 @@
+.lightbox {
+    width: 100%;
+    max-width: 100%;
+    height: 100%;
+    max-height: 100%;
+    margin: 0;
+    padding: var(--space-4);
+    border: 0;
+    background: transparent;
+    color: #fff;
+    overflow: hidden;
+}
+
+.lightbox[open] {
+    display: grid;
+    place-items: center;
+    animation: lb-fade 220ms ease;
+}
+
+.lightbox::backdrop {
+    background: rgba(8, 6, 20, 0.86);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+}
+
+.lightbox-inner {
+    position: relative;
+    left: var(--snap-x, 0px);
+    top: var(--snap-y, 0px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-3);
+    max-height: 100%;
+    animation: lb-zoom 320ms var(--ease-out);
+}
+
+.lightbox-bar {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    width: 100%;
+}
+
+.lightbox-title {
+    flex: 1;
+    font-weight: 600;
+    font-size: 1.0625rem;
+}
+
+.lightbox-count {
+    font-size: 0.8125rem;
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.lightbox .icon-btn {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.16);
+    color: #fff;
+}
+
+.lightbox .icon-btn:hover {
+    background: rgba(255, 255, 255, 0.16);
+    color: #fff;
+}
+
+.lightbox-stage {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    min-height: 0;
+}
+
+/* Size is set from JS to one of the pre-scaled files, so it's shown 1:1 */
+.lightbox-img {
+    display: block;
+    max-width: none;
+    box-sizing: content-box;
+    border-radius: 14px;
+    border: 2px solid rgba(255, 255, 255, 0.85);
+    box-shadow: 0 30px 80px -20px rgba(0, 0, 0, 0.8);
+    background: #1a1d35;
+}
+
+.lightbox-nav {
+    flex-shrink: 0;
+}
+
+@keyframes lb-fade {
+    from { opacity: 0; }
+}
+
+@keyframes lb-zoom {
+    from { opacity: 0; transform: scale(0.96) translateY(8px); }
+}
+
+@media (max-width: 640px) {
+    .lightbox {
+        padding: var(--space-3);
+    }
+
+    .lightbox-stage {
+        flex-direction: column;
+    }
+
+    /* On phones the arrows sit side by side under the image */
+    .lightbox-nav {
+        position: absolute;
+        bottom: -56px;
+    }
+
+    .lightbox-nav.prev { left: 0; }
+    .lightbox-nav.next { right: 0; }
+
+    .lightbox-verify {
+        margin-top: 4px;
+    }
+}
+
+/* Lock page scroll while the viewer is open */
+html:has(.lightbox[open]) {
+    overflow: hidden;
+}
