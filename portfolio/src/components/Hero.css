@@ -149,9 +149,6 @@
     height: calc(var(--card-h) + 68px);
     display: grid;
     place-items: center;
-    /* Endless gentle float, never interrupted by hover */
-    animation: fan-float 4s ease-in-out infinite;
-    will-change: translate;
 }
 
 .fan-card {
@@ -167,15 +164,30 @@
 }
 
 .fan-card button {
-    padding: 0;
+    --edge: rgba(255, 255, 255, 0.85);
+    /* 2px padding instead of a real border: the frame is drawn on top (::after) */
+    padding: 2px;
+    border: 0;
     background: none;
     font: inherit;
     position: relative;
     display: block;
     overflow: hidden;
     border-radius: 14px;
-    border: 2px solid rgba(255, 255, 255, 0.85);
     box-shadow: 0 30px 60px -20px rgba(0, 0, 60, 0.8), 0 0 0 1px rgba(0, 0, 0, 0.2);
+}
+
+/* The white frame sits over the image and overlaps its edge by 1px. With a normal border,
+   the floating card lands on sub-pixel positions and a hairline gap opens and closes
+   between border and image, letting the card behind flicker through. */
+.fan-card button::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    box-shadow: inset 0 0 0 3px var(--edge);
+    pointer-events: none;
+    transition: box-shadow 300ms ease;
 }
 
 .fan-card img {
@@ -208,27 +220,90 @@
     transform: none;
 }
 
-/* Hover only highlights: the card stays in place and keeps its stacking order */
+/* Highlighting: the diploma (centre card) is highlighted by default. Hovering a card, or
+   reaching it with the keyboard (:focus-visible), moves the highlight to that card.
+   Plain mouse focus is ignored on purpose, so a certificate doesn't stay highlighted
+   after its lightbox is closed and focus returns to it. Cards never move or restack. */
+.fan-card button {
+    transition: box-shadow 300ms ease;
+}
+
+.fan-center,
 .fan-card:hover,
-.fan-card:focus-within {
+.fan-card:has(:focus-visible) {
     filter: none;
 }
 
-.fan-card button {
-    transition: border-color 300ms ease, box-shadow 300ms ease;
-}
-
+.fan-center button,
 .fan-card:hover button,
-.fan-card:focus-within button {
-    border-color: #fff;
+.fan-card:has(:focus-visible) button {
+    --edge: #fff;
     box-shadow:
         0 0 40px 6px rgba(111, 125, 250, 0.55),
         0 30px 60px -20px rgba(0, 0, 60, 0.8);
 }
 
-/* Hovering a card dims the ones you're not looking at */
-.cert-fan:has(.fan-card:hover) .fan-card:not(:hover) {
+/* While another card is highlighted, the rest (diploma included) are dimmed */
+.cert-fan:has(.fan-card:hover, :focus-visible) .fan-card:not(:hover, :has(:focus-visible)) {
     filter: grayscale(40%) brightness(0.65) blur(1.5px);
+}
+
+.cert-fan:has(.fan-card:hover, :focus-visible) .fan-card:not(:hover, :has(:focus-visible)) button {
+    --edge: rgba(255, 255, 255, 0.85);
+    box-shadow: 0 30px 60px -20px rgba(0, 0, 60, 0.8), 0 0 0 1px rgba(0, 0, 0, 0.2);
+}
+
+/* Ambient motion for the diploma that never moves or rescales the image itself (moving it
+   by fractions of a pixel is what made its text shimmer): a breathing glow behind the card
+   and a light sweep on a layer above it. Both only animate opacity/translate of their own
+   layers. */
+.fan-center::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: 14px;
+    box-shadow: 0 0 56px 10px rgba(111, 125, 250, 0.55);
+    opacity: 0;
+    pointer-events: none;
+    animation: glow-breathe 4.5s ease-in-out 1.2s infinite;
+    transition: opacity 300ms ease;
+}
+
+.fan-center button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 45%;
+    z-index: 1;
+    background: linear-gradient(105deg, transparent 20%, rgba(255, 255, 255, 0.16) 50%, transparent 80%);
+    translate: -110% 0;
+    pointer-events: none;
+    animation: card-shine 7s ease-in-out 1.6s infinite;
+}
+
+/* The frame stays above the sweep */
+.fan-card button::after {
+    z-index: 2;
+}
+
+/* While another card has the highlight, the diploma's ambient effects rest */
+.cert-fan:has(.fan-card:hover, :focus-visible) .fan-center:not(:hover, :has(:focus-visible))::before,
+.cert-fan:has(.fan-card:hover, :focus-visible) .fan-center:not(:hover, :has(:focus-visible)) button::before {
+    animation: none;
+    opacity: 0;
+}
+
+@keyframes glow-breathe {
+    0%, 100% { opacity: 0; }
+    50% { opacity: 1; }
+}
+
+@keyframes card-shine {
+    0% { translate: -110% 0; }
+    22%, 100% { translate: 330% 0; }
 }
 
 .uni-card {
@@ -251,11 +326,6 @@
 
 .uni-card {
     min-width: min(100%, 26rem);
-}
-
-@keyframes fan-float {
-    0%, 100% { translate: 0 0; }
-    50% { translate: 0 -12px; }
 }
 
 @keyframes fan-in {

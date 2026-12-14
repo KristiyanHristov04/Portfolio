@@ -13,15 +13,27 @@ export default function Hero() {
     const typedRef = useRef(null);
     const [viewing, setViewing] = useState(null); // index of the certificate open in the lightbox
     const fanRef = useRef(null);
+    const openedWithMouse = useRef(false);
+
+    // The browser returns focus to the clicked card when the lightbox closes, which would keep
+    // that card highlighted. If it was opened with the mouse, drop that focus so the diploma
+    // is the highlighted card again; keyboard users keep their place.
+    const closeLightbox = () => {
+        setViewing(null);
+        if (openedWithMouse.current) {
+            requestAnimationFrame(() => {
+                if (fanRef.current?.contains(document.activeElement)) document.activeElement.blur();
+            });
+        }
+    };
 
 
-    // The fan floats continuously via CSS (hover never interrupts it). Here we only snap the
-    // fan's resting position onto whole screen pixels so the certificate text stays sharp.
+    // Snap the fan's resting position onto whole screen pixels so the certificate text stays sharp.
     useEffect(() => {
         const fan = fanRef.current;
         const snap = () => snapToPixels(fan, fan.querySelector('.fan-center img'));
 
-        // Wait for the entrance animations (not the endless float) and fonts, then snap.
+        // Wait for the entrance animations and fonts, then snap.
         Promise.all([
             document.fonts?.ready,
             ...fan.getAnimations({ subtree: true })
@@ -94,7 +106,7 @@ export default function Hero() {
                 <ul className="cert-fan" ref={fanRef}>
                     {certificates.map((c, i) => (
                         <li key={c.title} className={`fan-card fan-${fanOrder[i]}`}>
-                            <button type="button" onClick={() => setViewing(i)} title={`View ${c.title} certificate`}>
+                            <button type="button" onClick={(e) => { openedWithMouse.current = e.detail > 0; setViewing(i); }} title={`View ${c.title} certificate`}>
                                 <img
                                     src={`/images/certs/${c.slug}-240.webp`}
                                     srcSet={[150, 210, 240, 300, 360, 420, 480, 640, 720]
@@ -117,7 +129,7 @@ export default function Hero() {
             </div>
 
             <CertLightbox certificates={certificates} index={viewing}
-                onClose={() => setViewing(null)} onChange={setViewing} />
+                onClose={closeLightbox} onChange={setViewing} />
         </section>
     );
 }
