@@ -119,21 +119,28 @@
         display: inline-grid;
     }
 
+    /* Dropdown floats over the page (out of the flow) instead of pushing content down */
     .mobile-menu.is-open {
         display: block;
-        margin-top: var(--space-2);
+        position: absolute;
+        top: calc(100% + var(--space-2));
+        left: 0;
+        right: 0;
         animation: menu-in var(--dur) var(--ease-out);
     }
 
+    /* Same inset as the nav pill so the dropdown lines up under it */
     .mobile-menu ul {
         display: grid;
         gap: var(--space-1);
+        width: calc(100% - 2 * 12px);
+        max-width: none;
+        margin-inline: auto;
         padding: var(--space-2);
         background: var(--surface);
         border: 1px solid var(--border);
         border-radius: var(--radius-lg);
         box-shadow: var(--shadow-lg);
-        max-width: calc(100% - 2 * var(--space-4));
     }
 
     .mobile-menu a {
