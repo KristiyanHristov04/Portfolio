@@ -273,13 +273,16 @@
 .fan-center button::before {
     content: '';
     position: absolute;
-    top: 0;
-    bottom: 0;
+    /* A straight band tilted as a whole (taller than the card so its ends are cut off by
+       the card edges), rather than a diagonal gradient inside an upright box */
+    top: -30%;
+    bottom: -30%;
     left: 0;
-    width: 45%;
+    width: 10%;
     z-index: 1;
-    background: linear-gradient(105deg, transparent 20%, rgba(255, 255, 255, 0.16) 50%, transparent 80%);
-    translate: -110% 0;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.16) 50%, transparent);
+    rotate: 20deg;
+    translate: -500% 0;
     pointer-events: none;
     animation: card-shine 7s ease-in-out 1.6s infinite;
 }
@@ -302,8 +305,9 @@
 }
 
 @keyframes card-shine {
-    0% { translate: -110% 0; }
-    22%, 100% { translate: 330% 0; }
+    /* Far enough on both sides that the tilted band starts and ends fully off the card */
+    0% { translate: -500% 0; }
+    22%, 100% { translate: 1450% 0; }
 }
 
 .uni-card {
